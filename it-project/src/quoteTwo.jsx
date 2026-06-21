@@ -10,40 +10,43 @@ function QuoteTwo() {
   const tools = [
     {
       icon: customizeIcon,
-      title: "Customize",
-      text: "Take existing flashcards and make them your own.",
+      title: "Organize courses",
+      text: "Group PDFs by session, semester, level, and course code.",
     },
     {
       icon: scanIcon,
-      title: "Import",
-      text: "Turn your notes into flashcards quickly.",
+      title: "Import PDFs",
+      text: "Prepare a smooth frontend flow for uploading department materials.",
     },
     {
       icon: starIcon,
-      title: "Star",
-      text: "Focus on the cards that need extra practice.",
+      title: "Save key cards",
+      text: "Mark important converted questions for focused revision.",
     },
   ];
 
   return (
-    <section className="bg-[#101936] px-4 py-14 text-white sm:px-6 lg:px-8 lg:py-20">
+    <section className="relative overflow-hidden bg-[#071b4d] px-4 py-14 text-white sm:px-6 lg:px-8 lg:py-20">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(159,232,255,0.22),transparent_28%),linear-gradient(145deg,rgba(7,27,77,1),rgba(11,79,215,0.78),rgba(109,93,252,0.42))]" />
+      <div className="relative">
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_0.9fr]">
         <FlipCard frontImage={front} backImage={back} />
 
         <div>
-          <p className="text-sm font-black uppercase tracking-[0.18em] text-[#51cfff]">Learning tools</p>
+          <p className="text-sm font-black uppercase tracking-[0.18em] text-[#9fe8ff]">ASES tools</p>
           <h2 className="mt-3 text-balance text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">
-            Study better with advanced learning tools
+            A cleaner workflow for departmental revision
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-8 text-white/72 sm:text-lg">
-            Use flashcards, practice tests, and focused review to learn more effectively and retain information longer.
+            The frontend is ready to guide students from finding past PDFs to revising with generated
+            flashcards, without making the interface feel crowded.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <button className="rounded-full bg-[#51cfff] px-5 py-3 text-sm font-black text-slate-950 transition hover:-translate-y-1 hover:bg-[#86ddff]">
-              Start studying
+            <button className="glass-button-dark rounded-full px-5 py-3 text-sm font-black text-white">
+              Browse archive
             </button>
-            <button className="rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-black text-white transition hover:-translate-y-1 hover:bg-white/20">
-              Import notes
+            <button className="glass-button-dark rounded-full px-5 py-3 text-sm font-black text-white">
+              Upload material
             </button>
           </div>
         </div>
@@ -53,13 +56,14 @@ function QuoteTwo() {
         {tools.map((tool) => (
           <article
             key={tool.title}
-            className="rounded-3xl border border-white/10 bg-white/[0.07] p-6 text-center shadow-xl shadow-slate-950/10 transition hover:-translate-y-1 hover:bg-white/[0.11]"
+            className="glass-panel rounded-[1.5rem] p-6 text-center transition hover:-translate-y-1"
           >
             <img src={tool.icon} alt="" className="mx-auto size-16" />
             <h3 className="mt-5 text-lg font-black">{tool.title}</h3>
             <p className="mx-auto mt-3 max-w-xs text-sm leading-6 text-white/68">{tool.text}</p>
           </article>
         ))}
+      </div>
       </div>
     </section>
   );

@@ -9,12 +9,12 @@ const menuItems = [
     ),
   },
   {
-    label: "Your Activities",
+    label: "Past Questions",
     icon: <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h6" />,
   },
   {
-    label: "Notifications",
-    icon: <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9 M13.7 21a2 2 0 0 1-3.4 0" />,
+    label: "Flashcards",
+    icon: <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20 M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z M8 7h8 M8 11h6" />,
   },
 ];
 
@@ -29,12 +29,12 @@ function MenuPortal({ isOpen, onClose }) {
         onClick={onClose}
         className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"
       />
-      <aside className="relative flex h-full w-[min(84vw,20rem)] flex-col bg-[#101936] p-6 text-white shadow-2xl animate-slide-panel">
+      <aside className="relative flex h-full w-[min(84vw,20rem)] flex-col border-r border-white/20 bg-[#071b4d]/95 p-6 text-white shadow-2xl backdrop-blur-2xl animate-slide-panel">
         <div className="mb-8 flex items-center justify-between">
-          <span className="text-xl font-black tracking-tight">StudySpark</span>
+          <span className="text-xl font-black tracking-tight">ASES Vault</span>
           <button
             onClick={onClose}
-            className="grid size-10 place-items-center rounded-full border border-white/15 bg-white/10 transition hover:bg-white/20"
+            className="glass-button-dark grid size-10 place-items-center rounded-full"
             aria-label="Close menu"
           >
             <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
@@ -46,8 +46,8 @@ function MenuPortal({ isOpen, onClose }) {
         <ul className="space-y-3">
           {menuItems.map((item) => (
             <li key={item.label}>
-              <a href="#" className="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-bold text-white/85 transition hover:bg-white/10 hover:text-white">
-                <svg className="size-5 text-[#51cfff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
+              <a href="#" className="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-bold text-white/85 transition hover:-translate-y-0.5 hover:bg-white/12 hover:text-white">
+                <svg className="size-5 text-[#9fe8ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
                   {item.icon}
                 </svg>
                 {item.label}
@@ -55,9 +55,9 @@ function MenuPortal({ isOpen, onClose }) {
             </li>
           ))}
         </ul>
-        <div className="mt-auto rounded-3xl border border-white/10 bg-white/10 p-4">
-          <p className="text-sm font-bold">Ready for today?</p>
-          <p className="mt-1 text-sm text-white/65">Flip cards, star what matters, and keep moving.</p>
+        <div className="mt-auto rounded-3xl border border-white/15 bg-white/10 p-4 shadow-xl shadow-blue-950/20 backdrop-blur">
+          <p className="text-sm font-bold">ASES study hub</p>
+          <p className="mt-1 text-sm text-white/70">Past PDFs, course materials, and flashcards in one place.</p>
         </div>
       </aside>
     </div>,
